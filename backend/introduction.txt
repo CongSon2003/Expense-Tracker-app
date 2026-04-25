@@ -1,0 +1,28 @@
++, dist: Thư mục chứa các file build
++, src: Thư mục chứa mã nguồn
++, src/constants: Chứa các file chứa các hằng số
++, src/middlewares: Chứa các file chứa các hàm xử lý middleware, như validate, check token, ...
++, src/controllers: Chứa các file nhận request, gọi đến service để xử lý logic nghiệp vụ, trả về response
++, src/services: Chứa các file chứa method gọi đến database để xử lý logic nghiệp vụ
++, src/models: Chứa các file chứa các model
++, src/routes: Chứa các file chứa các route
++, src/utils: Chứa các file chứa các hàm tiện ích, như mã hóa, gửi email, ...
++, Còn lại là những file config cho project như .eslintrc, .prettierrc, ... mình sẽ giới thiệu ở bên dưới
+
+
++, Controllers: Contains the functional logic for handling requests.
++, Db: Includes database configuration files.
++, Middlewares: Includes middleware functions for processing incoming requests.
++, Models: Stores database models for interacting with the database.
++, Routes: Contains backend route definitions.
++, Utils: Stores common utility functions used across the application such as pagination, filtering, etc.
+
+/// Package
+
++, prettier: Code formatter chính
++, eslint-config-prettier: Cấu hình ESLint để không bị xung đột với Prettier
++, eslint-plugin-prettier: Dùng thêm một số rule prettier cho eslint
++, tsx: Dùng để chạy TypeScript code trực tiếp mà không cần build
++, tsc-alias: Xử lý alias khi build
++, rimraf: Dùng để xóa folder dist khi trước khi build
++, nodemon: Dùng để tự động restart server khi có sự thay đổi trong code
