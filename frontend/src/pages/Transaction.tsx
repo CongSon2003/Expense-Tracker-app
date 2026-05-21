@@ -17,9 +17,7 @@ import {
   ArrowDownCircle,
   ArrowUp,
   ArrowUpCircle,
-  ClosedCaption,
   DollarSign,
-  EyeClosed,
   PiggyBank,
   Plus,
   Search,
@@ -27,7 +25,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import AutoPagination from "./pagination";
+import AutoPagination from "./Pagination";
 
 export type TransactionItem = {
   id: string;
@@ -78,10 +76,24 @@ const columns: ColumnDef<TransactionItem>[] = [
       const type = row.original.type;
       return (
         <div className="flex items-center gap-2">
+          <div>
+            <span className="capitalize">{category?.name || "Không rõ"}</span>
+          </div>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "type",
+    header: "Loại",
+    cell: ({ row }) => {
+      const type = row.original.type;
+      return (
+        <div className="flex items-center gap-2">
           <div
             className={`p-2 ${type === "income" ? "text-green-600 bg-[#f1fdfb]" : "text-red-500 bg-red-100"}  rounded-md`}
           >
-            <span className="capitalize">{category?.name || "Không rõ"}</span>
+            <span className="">{type || "Không rõ"}</span>
           </div>
         </div>
       );

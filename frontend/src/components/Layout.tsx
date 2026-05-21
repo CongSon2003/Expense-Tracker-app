@@ -34,11 +34,13 @@ const CATEGORY_ICONS = {
   Freelance: <CreditCard className="w-4 h-4" />,
   Savings: <PiggyBank className="w-4 h-4" />,
 };
+
+// Lọc giao dịch theo khung thời gian
 const filterTransactions = (transactions: any, frame: string) => {
   const now = new Date();
 
   const today = new Date(now);
-  today.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0); // Đặt giờ về 0 để so sánh chỉ dựa trên ngày
 
   return transactions.filter((t: any) => {
     const d = new Date(t.date);
@@ -73,6 +75,7 @@ export default function Layout() {
   const [timeFrame, setTimeFrame] = useState("daily");
   const [showAllTransaction, setShowAllTransaction] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(new Date());
+
   // fetch api transation
   useEffect(() => {
     const fetchTransaction = async () => {

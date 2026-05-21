@@ -3,6 +3,7 @@ export const ROUTES = {
   INCOME: "/income",
   EXPENSE: "/expense",
   LOGIN: "/login",
+  REGISTER: "/register",
   SIGNUP: "/signup",
 };
 
@@ -20,3 +21,10 @@ export const formatCurrency = (number: number) => {
     currency: "VND",
   }).format(number);
 };
+
+export const capitalizeFirstLetter = (str: string) => {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+};
+
+console.log(capitalizeFirstLetter("javascript")); // Kết quả: Javascript

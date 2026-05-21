@@ -20,6 +20,23 @@ export const loginBodySchema = z.object({
 */
 export type LoginBodyType = z.TypeOf<typeof loginBodySchema>;
 
+export const registerBodySchema = z
+  .object({
+    name: z.string().min(1, { message: "Tên là bắt buộc" }),
+    email: z.string().email({ message: "Email không hợp lệ" }),
+    password: z
+      .string()
+      .min(6, { message: "Mật khẩu phải có ít nhất 6 ký tự" })
+      .max(100, {
+        message: "Mật khẩu không được quá 100 ký tự",
+      }),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Mật khẩu xác nhận không khớp",
+  });
+export type RegisterBodyType = z.TypeOf<typeof registerBodySchema>;
+export type RegisterResType = z.TypeOf<typeof LoginResponse>;
 export const LoginResponse = z.object({
   message: z.string(),
   data: z.object({

@@ -4,8 +4,9 @@ import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import type { LoginBodyType } from "@/validationsSchema/auth.schema";
 import { useLoginMutation } from "@/queries/useUser";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppContext } from "@/components/app-context";
+import { ROUTES } from "@/lib/utils";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -97,6 +98,7 @@ export default function LoginForm() {
                   },
                 })}
                 type={showPassword ? "text" : "password"}
+                placeholder="*******"
                 className="bg-transparent outline-none w-full"
               />
               <button
@@ -139,9 +141,12 @@ export default function LoginForm() {
           {/* Footer */}
           <p className="text-center text-sm text-gray-600 mt-5">
             Don't have an account?{" "}
-            <span className="text-green-600 font-medium cursor-pointer">
+            <Link
+              to={ROUTES.REGISTER}
+              className="text-green-600 font-medium cursor-pointer"
+            >
               Create one
-            </span>
+            </Link>
           </p>
         </form>
       </div>

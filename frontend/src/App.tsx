@@ -7,6 +7,8 @@ import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/auth/login/login";
 import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
 import Transaction from "./pages/Transaction";
+import Category from "./pages/Category";
+import RegisterPage from "./pages/auth/register/register";
 
 export default function App() {
   return (
@@ -15,6 +17,7 @@ export default function App() {
         {/* PUBLIC */}
         <Route element={<PublicRoute />}>
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
         </Route>
 
         {/* PRIVATE */}
@@ -23,6 +26,7 @@ export default function App() {
             <Route index element={<Dashboard />} />
             {/* future routes */}
             <Route path="transaction" element={<Transaction />} />
+            <Route path="category" element={<Category />} />
             <Route path="expense" element={<div>Expense</div>} />
           </Route>
         </Route>

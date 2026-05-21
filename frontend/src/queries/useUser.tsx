@@ -8,7 +8,11 @@ export const useLoginMutation = () => {
     mutationFn: userApiRequest.login,
   });
 };
-
+export const useRegisterMutation = () => {
+  return useMutation({
+    mutationFn: userApiRequest.register,
+  });
+};
 export const useUserMeQuery = () => {
   return useQuery({
     queryKey: ["user-profile"],

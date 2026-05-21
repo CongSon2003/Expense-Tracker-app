@@ -7,7 +7,7 @@ import connectDB from './config/connect.js'
 import userRouter from './routes/user.route.js'
 import categoryRouter from './routes/category.route.js'
 import transactionRoute from './routes/transaction.js'
-import wallerRoute from './routes/wallet.route.js'
+import walletRoute from './routes/wallet.route.js'
 import budgetRoute from './routes/budget.route.js'
 
 const app = express()
@@ -32,7 +32,7 @@ connectDB()
 app.use('/api/user', userRouter)
 app.use('/api/category', categoryRouter)
 app.use('/api/transaction', transactionRoute)
-app.use('/api/wallet', wallerRoute)
+app.use('/api/wallet', walletRoute)
 app.use('/api/budget', budgetRoute)
 
 app.get('/', (req, res, next) => {

@@ -442,6 +442,7 @@ export const transactionController = {
     }
   },
 
+  //
   async getIncomeOverview(req: Request, res: Response) {
     const userId = req.user?.id
     const { range = 'monthly' } = req.query
@@ -488,6 +489,7 @@ export const transactionController = {
       return res.status(500).json({ message: 'Có lỗi' })
     }
   },
+
   async exportExpenseExcel(req: Request, res: Response) {
     try {
       const userId = req.user?.id
@@ -545,6 +547,7 @@ export const transactionController = {
       })
     }
   },
+
   async getExpenseOverview(req: Request, res: Response) {
     const userId = req.user?.id
     const { range = 'monthly' } = req.query
@@ -589,6 +592,90 @@ export const transactionController = {
       })
     } catch (error) {
       return res.status(500).json({ message: 'Có lỗi' })
+    }
+  },
+
+  // Nấy tổng chi tiêu theo danh mục
+  async getExpenseByCategory(req: Request, res: Response) {
+    try {
+      const userId = req.user?.id
+      const { range = 'monthly' } = req.query
+
+      if (!userId) {
+        return res.status(400).json({
+          message: 'Không có userId'
+        })
+      }
+
+      const { start, end } = getDateRange(range as string)
+
+      const result = await Transaction.aggregate([
+        {
+          $match: {
+            // Lọc giao dịch theo điều kiện
+            userId: new mongoose.Types.ObjectId(userId),
+            type: 'expense',
+            date: {
+              $gte: start,
+              $lt: end
+            }
+          }
+        },
+
+        {
+          $group: {
+            // Nhóm theo categoryId để tính tổng chi tiêu cho mỗi danh mục
+            _id: '$categoryId',
+            totalAmount: {
+              $sum: '$amount'
+            },
+            totalTransactions: {
+              $sum: 1
+            }
+          }
+        },
+
+        {
+          $lookup: {
+            from: 'categories',
+            localField: '_id',
+            foreignField: '_id',
+            as: 'category'
+          }
+        },
+
+        {
+          $unwind: '$category'
+        },
+
+        {
+          $project: {
+            _id: 0,
+            categoryId: '$category._id',
+            categoryName: '$category.name',
+            categoryIcon: '$category.icon',
+            totalAmount: 1,
+            totalTransactions: 1
+          }
+        },
+
+        {
+          $sort: {
+            totalAmount: -1
+          }
+        }
+      ])
+
+      return res.json({
+        success: true,
+        data: result
+      })
+    } catch (error) {
+      console.error(error)
+
+      return res.status(500).json({
+        message: 'Internal server error'
+      })
     }
   },
 

@@ -1,3 +1,4 @@
+// Dùng để lọc giao dịch theo khung thời gian (daily, weekly, monthly, yearly)
 export const getDateRange = (range: string) => {
   const now = new Date()
   let start = new Date(now)
